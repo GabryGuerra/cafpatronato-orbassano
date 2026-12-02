@@ -274,3 +274,80 @@ footer p{margin:0 0 14px;line-height:1.5}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ===== Animazioni piu' evidenti ===== */
+/* Onde in movimento sul fondo dell'apertura (tutte le pagine) */
+.hero{padding-bottom:96px}
+.hero::before,.hero::after{
+  border-radius:0;border:0;left:0;right:0;width:auto;top:auto;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+}
+.hero::before{height:70px;bottom:6px;opacity:.28;background-size:900px 70px;animation:onda 9s linear infinite reverse}
+.hero::after{height:56px;bottom:-1px;background-size:1200px 56px;animation:onda 14s linear infinite}
+
+/* Icone che fluttuano a destra nell'apertura della home */
+.hero-deco{position:absolute;right:-40px;top:-10px;width:30%;height:100%;pointer-events:none}
+.hero-deco span{position:absolute;display:flex;align-items:center;justify-content:center;
+  width:76px;height:76px;border-radius:20px;font-size:38px;line-height:1;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 30px rgba(0,0,0,.18);backdrop-filter:blur(4px);
+  animation:galleggia 6s ease-in-out infinite, compare .8s ease-out both}
+.hero-deco span:nth-child(1){left:2%;top:6%;animation-delay:0s,.2s}
+.hero-deco span:nth-child(2){left:55%;top:0;width:92px;height:92px;font-size:46px;animation-delay:-1.5s,.35s}
+.hero-deco span:nth-child(3){left:14%;top:40%;animation-delay:-3s,.5s}
+.hero-deco span:nth-child(4){left:75%;top:42%;width:64px;height:64px;font-size:32px;animation-delay:-4.5s,.65s}
+.hero-deco span:nth-child(5){left:16%;top:76%;width:64px;height:64px;font-size:32px;animation-delay:-2s,.8s}
+.hero-deco span:nth-child(6){left:64%;top:72%;animation-delay:-3.8s,.95s}
+@media(max-width:1100px){.hero-deco{display:none}}
+
+/* Riflesso che scorre sull'etichetta in alto */
+.chip{position:relative;overflow:hidden}
+.chip::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:riflesso 3.5s ease-in-out 1s infinite}
+
+/* Anello pulsante intorno al primo numero di telefono */
+.hero .azioni .btn-pieno:first-child{animation:anello 2.4s ease-out 1.2s infinite}
+
+/* Barretta colorata sotto i titoli di sezione che si allunga */
+main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;
+  background:linear-gradient(90deg,var(--verde),#2b9af0,var(--rosso));background-size:200% 100%;
+  transform-origin:left;animation:barra .9s ease-out both, scorri 4s linear infinite}
+
+/* Schede: compaiono "saltando", le icone ondeggiano, al passaggio parte un riflesso */
+.servizi a{position:relative;overflow:hidden}
+.servizi a::after{content:"";position:absolute;top:0;bottom:0;left:-75%;width:50%;
+  background:linear-gradient(100deg,transparent,rgba(4,118,208,.10),transparent);transform:skewX(-20deg)}
+.servizi a:hover::after{animation:passa .8s ease-out}
+.servizi .ico{animation:dondola 3.2s ease-in-out infinite}
+.servizi li:nth-child(2n) .ico{animation-delay:-.8s}
+.servizi li:nth-child(3n) .ico{animation-delay:-1.6s}
+.servizi li{animation:salta .7s cubic-bezier(.2,.9,.3,1.3) both}
+
+/* Avviso: alone rosso che respira */
+.avviso{animation:alone 3s ease-in-out infinite}
+
+/* Con il supporto del browser le schede e i blocchi entrano mentre si scorre la pagina */
+@supports (animation-timeline: view()){
+  .servizi li{animation:salta linear both;animation-timeline:view();animation-range:entry 5% entry 45%}
+  main .wrap > h2::after{animation:barra linear both, scorri 4s linear infinite;
+    animation-timeline:view(), auto;animation-range:entry 20% entry 60%, normal}
+  .foto-sede img{animation:zoomin linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+
+@keyframes onda{from{background-position-x:0}to{background-position-x:-1200px}}
+@keyframes galleggia{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes compare{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes riflesso{0%{left:-60%}60%,100%{left:130%}}
+@keyframes anello{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+@keyframes barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes scorri{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes passa{from{left:-75%}to{left:130%}}
+@keyframes dondola{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-6deg)}75%{transform:translateY(2px) rotate(5deg)}}
+@keyframes salta{from{opacity:0;transform:translateY(40px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes alone{0%,100%{box-shadow:0 6px 24px rgba(10,35,66,.08)}50%{box-shadow:0 6px 30px rgba(192,38,45,.22)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media(max-width:700px){.hero{padding-bottom:72px}.hero::after{height:40px;background-size:800px 40px}
+  .hero::before{height:50px;background-size:600px 50px}}
+@media print{.hero::before,.hero::after,.hero-deco{display:none}}
