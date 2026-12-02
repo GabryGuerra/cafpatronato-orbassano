@@ -1,7 +1,9 @@
-/* CAF Confeuro Orbassano - foglio di stile unico */
+/* CAF Confeuro Orbassano - foglio di stile unico (tema blu, animazioni solo CSS) */
 :root{
-  --verde:#1a4d2e; --verde-chiaro:#2d6a4a; --sabbia:#f5f3ee;
-  --testo:#1a1a1a; --grigio:#5a5a5a; --bordo:#ddd8cf; --bianco:#fff;
+  /* i nomi --verde restano per compatibilita' con le pagine: ora sono blu */
+  --verde:#0476d0; --verde-chiaro:#035da6; --scuro:#0a2342; --sabbia:#f3f7fc;
+  --testo:#0f1d33; --grigio:#4a5a78; --bordo:#dbe4ef; --bianco:#fff;
+  --rosa:#fde8e8; --rosso:#c0262d; --ombra:0 6px 24px rgba(10,35,66,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -10,66 +12,105 @@ body{
   font-size:18px; line-height:1.65; color:var(--testo); background:var(--bianco);
   -webkit-text-size-adjust:100%;
 }
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
 a{color:var(--verde);text-decoration:underline;text-underline-offset:2px}
 a:hover{color:var(--verde-chiaro)}
 
 /* Intestazione */
-header{background:var(--verde);color:var(--bianco);padding:14px 0}
+header{background:var(--scuro);color:var(--bianco);padding:14px 0}
 header a{color:var(--bianco);text-decoration:none}
 .head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:19px;font-weight:700;line-height:1.25}
-.logo span{display:block;font-size:14px;font-weight:400;opacity:.9}
+.logo{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px}
+.logo span{display:block;font-size:14px;font-weight:400;opacity:.85}
 .head-tel{font-size:16px;font-weight:700;line-height:1.45;text-align:right}
-.head-tel a{display:inline-block}
-.head-tel a{text-decoration:none;white-space:nowrap}
+.head-tel a{display:inline-block;text-decoration:none;white-space:nowrap}
 .head-tel a:hover{text-decoration:underline}
 
 /* Navigazione */
-nav{background:var(--sabbia);border-bottom:1px solid var(--bordo)}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:8px 0}
-nav a{display:block;padding:8px 12px;font-size:16px;text-decoration:none;border-radius:4px}
-nav a:hover,nav a[aria-current="page"]{background:var(--verde);color:var(--bianco)}
+nav{background:var(--bianco);border-bottom:1px solid var(--bordo);position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 12px rgba(10,35,66,.05)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;margin:0}
+nav .wrap{max-width:1120px}
+nav a{display:block;padding:8px 11px;font-size:15.5px;font-weight:600;color:var(--testo);text-decoration:none;
+      border-radius:8px;transition:background .2s,color .2s}
+nav a:hover{background:var(--sabbia);color:var(--verde)}
+nav a[aria-current="page"]{background:var(--verde);color:var(--bianco)}
 
-/* Sezione di apertura */
-.hero{background:var(--sabbia);padding:40px 0;border-bottom:3px solid var(--verde)}
-.hero h1{font-size:34px;line-height:1.2;margin-bottom:12px}
-.hero p.claim{font-size:20px;color:var(--grigio);margin-bottom:24px}
-.hero .dove{font-size:18px;margin-bottom:24px}
+/* Sezione di apertura: sfondo blu con forme che fluttuano */
+.hero{position:relative;overflow:hidden;color:var(--bianco);padding:52px 0 60px;
+      background:linear-gradient(120deg,#0a2342 0%,#0476d0 55%,#2b9af0 100%);
+      background-size:200% 200%;animation:sfondo 14s ease-in-out infinite}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:340px;height:340px;right:-90px;top:-110px;
+              background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
+              animation:fluttua 9s ease-in-out infinite}
+.hero::after{width:220px;height:220px;right:18%;bottom:-120px;
+             border:2px solid rgba(255,255,255,.25);animation:fluttua 11s ease-in-out infinite reverse}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:38px;line-height:1.15;margin-bottom:12px;letter-spacing:-.5px;
+         animation:entra .7s ease-out both}
+.hero p.claim{font-size:20px;color:rgba(255,255,255,.9);margin-bottom:22px;animation:entra .7s .12s ease-out both}
+.hero .dove{font-size:17px;margin-bottom:22px;color:rgba(255,255,255,.9);animation:entra .7s .2s ease-out both}
+.hero .azioni{animation:entra .7s .28s ease-out both}
+.hero a:not(.btn){color:var(--bianco)}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+      color:var(--bianco);font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+      padding:6px 14px;border-radius:999px;margin-bottom:16px;animation:entra .6s ease-out both}
 
 /* Pulsanti */
 .azioni{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .btn{
-  display:inline-block;padding:15px 26px;border-radius:6px;font-size:18px;
+  display:inline-block;padding:15px 26px;border-radius:10px;font-size:18px;
   font-weight:700;text-decoration:none;text-align:center;border:2px solid var(--verde);
+  transition:transform .2s,box-shadow .2s,background .2s;
 }
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(4,118,208,.25)}
 .btn-pieno{background:var(--verde);color:var(--bianco)}
 .btn-pieno:hover{background:var(--verde-chiaro);color:var(--bianco)}
 .btn-vuoto{background:var(--bianco);color:var(--verde)}
 .btn-vuoto:hover{background:var(--sabbia);color:var(--verde)}
+/* Nell'apertura blu i pulsanti si invertono */
+.hero .btn-pieno{background:var(--bianco);color:var(--verde);border-color:var(--bianco)}
+.hero .btn-pieno:hover{background:#eaf3fc;color:var(--verde-chiaro)}
+.hero .btn-vuoto{background:transparent;color:var(--bianco);border-color:rgba(255,255,255,.7)}
+.hero .btn-vuoto:hover{background:rgba(255,255,255,.12);color:var(--bianco)}
 
 /* Contenuto */
-main{padding:40px 0}
-h2{font-size:26px;margin:36px 0 14px;line-height:1.25}
+main{padding:44px 0}
+h2{font-size:28px;margin:44px 0 14px;line-height:1.25;letter-spacing:-.3px}
 h2:first-child{margin-top:0}
 h3{font-size:20px;margin:26px 0 10px}
 p{margin-bottom:16px}
 ul,ol{margin:0 0 20px 22px}
 li{margin-bottom:8px}
+.etichetta{display:inline-block;background:var(--rosa);color:var(--rosso);font-size:13px;font-weight:700;
+           letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin:40px 0 0}
+.etichetta + h2{margin-top:10px}
 
-.box{background:var(--sabbia);border-left:4px solid var(--verde);padding:20px 22px;margin:26px 0;border-radius:0 6px 6px 0}
+.box{background:var(--sabbia);border-left:4px solid var(--verde);padding:20px 22px;margin:26px 0;border-radius:0 12px 12px 0}
 .box h3{margin-top:0}
 .box p:last-child,.box ul:last-child{margin-bottom:0}
 
-.servizi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.servizi li{margin:0}
+/* Schede dei servizi */
+.servizi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.servizi li{margin:0;animation:entra .6s ease-out both}
+.servizi li:nth-child(2){animation-delay:.06s}.servizi li:nth-child(3){animation-delay:.12s}
+.servizi li:nth-child(4){animation-delay:.18s}.servizi li:nth-child(5){animation-delay:.24s}
+.servizi li:nth-child(6){animation-delay:.3s}.servizi li:nth-child(n+7){animation-delay:.36s}
 .servizi a{
-  display:block;padding:18px 20px;background:var(--bianco);border:2px solid var(--bordo);
-  border-radius:6px;text-decoration:none;height:100%;
+  display:block;padding:22px 22px 20px;background:var(--bianco);border:1px solid var(--bordo);
+  border-radius:14px;text-decoration:none;height:100%;box-shadow:var(--ombra);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.servizi a:hover{border-color:var(--verde);background:var(--sabbia)}
-.servizi strong{display:block;font-size:19px;color:var(--verde);margin-bottom:4px}
+.servizi a:hover{transform:translateY(-4px);border-color:var(--verde);box-shadow:0 14px 30px rgba(4,118,208,.16)}
+.servizi strong{display:block;font-size:19px;color:var(--testo);margin-bottom:4px}
 .servizi span{color:var(--grigio);font-size:16px}
+.servizi .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:14px;
+              border-radius:12px;background:var(--rosa);font-size:26px;font-style:normal;line-height:1;
+              transition:transform .3s}
+.servizi a:hover .ico{transform:scale(1.08) rotate(-4deg)}
+.servizi.blu .ico{background:#e3f0fc}
+.servizi .vai{display:block;font-style:normal;margin-top:10px;font-size:15px;font-weight:700;color:var(--verde)}
 
 table{width:100%;border-collapse:collapse;margin:22px 0;font-size:17px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--bordo);vertical-align:top}
@@ -78,7 +119,7 @@ th{background:var(--sabbia);font-weight:700}
 .nota{font-size:16px;color:var(--grigio);font-style:italic}
 
 /* Riquadro contatti */
-.contatti-box{border:2px solid var(--verde);border-radius:8px;padding:24px;margin:34px 0}
+.contatti-box{border:1px solid var(--bordo);border-top:4px solid var(--verde);border-radius:14px;padding:24px;margin:34px 0;box-shadow:var(--ombra)}
 .contatti-box h2{margin-top:0}
 .contatti-box dl{margin:0}
 .contatti-box dt{font-weight:700;margin-top:14px}
@@ -86,25 +127,25 @@ th{background:var(--sabbia);font-weight:700}
 .contatti-box dd{margin:0 0 4px}
 
 /* Piè di pagina */
-footer{background:var(--verde);color:var(--bianco);padding:38px 0 30px;margin-top:50px;font-size:16px}
+footer{background:var(--scuro);color:var(--bianco);padding:40px 0 30px;margin-top:50px;font-size:16px}
 /* I link del fondo pagina non sono sottolineati: troppe sottolineature
    su fondo scuro rendono il blocco illeggibile */
 footer a{color:var(--bianco);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer h3{font-size:15px;margin:0 0 14px;text-transform:uppercase;letter-spacing:.7px;
-          padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25);white-space:nowrap}
+          padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.2);white-space:nowrap}
 footer p{margin:0 0 14px;line-height:1.5}
 .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px 36px}
 .foot-grid ul{list-style:none;margin:0}
 .foot-grid li{margin-bottom:9px}
 /* Etichetta sopra ogni gruppo di contatti */
 .foot-et{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.8px;
-         color:rgba(255,255,255,.65);margin-bottom:3px}
+         color:rgba(255,255,255,.6);margin-bottom:3px}
 .foot-sede{font-size:17px}
 .nowrap{white-space:nowrap}
 .foot-mail{word-break:break-word}
-.foot-basso{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);
-            font-size:14px;line-height:1.6;color:rgba(255,255,255,.82)}
+.foot-basso{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);
+            font-size:14px;line-height:1.6;color:rgba(255,255,255,.8)}
 
 /* Barra fissa su telefono */
 .barra-mobile{display:none}
@@ -114,10 +155,9 @@ footer p{margin:0 0 14px;line-height:1.5}
 
   /* Menu su una riga sola scorrevole: evita che occupi mezzo schermo.
      La sfumatura a destra fa capire che si puo' trascinare. */
-  nav{position:relative}
   nav::after{
     content:"";position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;
-    background:linear-gradient(to right,rgba(245,243,238,0),rgba(245,243,238,.95));
+    background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.95));
   }
   nav ul{flex-wrap:nowrap;overflow-x:auto;padding:4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav ul::-webkit-scrollbar{display:none}
@@ -125,11 +165,13 @@ footer p{margin:0 0 14px;line-height:1.5}
   /* Bersagli comodi da toccare: almeno 44px di altezza */
   nav a{white-space:nowrap;padding:12px 14px;font-size:16px}
 
-  .hero{padding:26px 0}
-  .hero h1{font-size:26px}
+  .hero{padding:32px 0 40px}
+  .hero::before{width:220px;height:220px;right:-80px;top:-80px}
+  .hero::after{display:none}
+  .hero h1{font-size:28px}
   .hero p.claim{font-size:18px;margin-bottom:18px}
-  .hero .dove{font-size:17px}
-  h2{font-size:22px;margin:30px 0 12px}
+  .hero .dove{font-size:16px}
+  h2{font-size:23px;margin:34px 0 12px}
   h3{font-size:19px}
 
   .azioni{gap:10px}
@@ -140,7 +182,8 @@ footer p{margin:0 0 14px;line-height:1.5}
   th,td{padding:10px 8px}
 
   .box{padding:18px 18px;margin:22px 0}
-  .servizi a{padding:16px 18px}
+  .servizi{gap:14px}
+  .servizi a{padding:18px}
   .contatti-box{padding:20px 18px}
 
   /* Voci del fondo pagina piu' distanziate: si toccano con il pollice */
@@ -156,7 +199,7 @@ footer p{margin:0 0 14px;line-height:1.5}
     display:flex;position:fixed;bottom:0;left:0;right:0;z-index:99;
     border-top:1px solid rgba(255,255,255,.25);
     box-shadow:0 -2px 10px rgba(0,0,0,.18);
-    padding-bottom:env(safe-area-inset-bottom);
+    padding-bottom:env(safe-area-inset-bottom);background:var(--verde);
   }
   .barra-mobile a{
     flex:1;padding:15px 4px;text-align:center;background:var(--verde);color:var(--bianco);
@@ -167,7 +210,7 @@ footer p{margin:0 0 14px;line-height:1.5}
 
 /* Riquadri e link danno un ritorno visivo al tocco */
 @media(hover:none){
-  a{-webkit-tap-highlight-color:rgba(26,77,46,.18)}
+  a{-webkit-tap-highlight-color:rgba(4,118,208,.18)}
   .btn:active{transform:translateY(1px)}
   .servizi a:active{background:var(--sabbia);border-color:var(--verde)}
 }
@@ -175,16 +218,17 @@ footer p{margin:0 0 14px;line-height:1.5}
 /* Schermi molto stretti: si guadagna spazio dove serve */
 @media(max-width:360px){
   body{font-size:16px}
-  .hero h1{font-size:23px}
+  .hero h1{font-size:24px}
   .barra-mobile a{font-size:13px;padding:14px 2px}
   th,td{padding:9px 6px;font-size:15px}
 }
-@media print{header,nav,footer,.barra-mobile,.azioni{display:none}}
+@media print{header,nav,footer,.barra-mobile,.azioni{display:none}
+  .hero{background:none;color:#000;animation:none}.hero::before,.hero::after{display:none}}
 
 /* Foto della sede */
 .foto-sede{margin:0 0 22px;max-width:620px}
 .foto-sede-griglia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.foto-sede img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;border:1px solid var(--bordo)}
+.foto-sede img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--bordo);box-shadow:var(--ombra)}
 .foto-sede figcaption{font-size:15px;color:var(--grigio);margin-top:8px;font-style:italic;line-height:1.45}
 @media(max-width:700px){.foto-sede{max-width:100%}
   .foto-sede-griglia{grid-template-columns:1fr;gap:8px}
@@ -194,12 +238,15 @@ footer p{margin:0 0 14px;line-height:1.5}
 .foto-staff{max-width:620px;margin:26px 0}
 
 /* Avviso di scadenza in evidenza: si toglie cancellando il blocco .avviso dalla home */
-.avviso{background:#fff8e6;border:2px solid #c9a227;border-radius:6px;padding:20px 22px;margin:0 0 26px}
-.avviso h2{margin-top:0;font-size:22px;color:#8a6d10}
-.avviso p{margin-bottom:10px}
+.avviso{background:var(--bianco);border:1px solid #f3c4c6;border-left:5px solid var(--rosso);border-radius:0 14px 14px 0;
+        padding:22px 24px;margin:0 0 30px;box-shadow:var(--ombra)}
+.avviso h2{margin-top:0;font-size:23px;color:var(--rosso)}
+.avviso h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rosso);
+                   margin:0 10px 3px 0;vertical-align:middle;animation:pulsa 1.8s ease-out infinite}
+.avviso p{margin-bottom:12px}
 .avviso p:last-child{margin-bottom:0}
-.avviso .data{font-weight:700;color:#8a6d10}
-.grazie{background:var(--sabbia);border:1px solid var(--bordo);border-left:4px solid var(--verde);padding:22px 24px;margin:26px 0;border-radius:0 6px 6px 0}
+.avviso .data{font-weight:700;color:var(--rosso);background:var(--rosa);padding:0 6px;border-radius:4px;white-space:nowrap}
+.grazie{background:var(--sabbia);border:1px solid var(--bordo);border-left:4px solid var(--verde);padding:22px 24px;margin:26px 0;border-radius:0 12px 12px 0}
 .grazie h2{margin-top:0;font-size:22px}
 .grazie p:last-child{margin-bottom:0}
 .foot-basso a{color:#fff;text-decoration:underline;text-underline-offset:2px}
@@ -208,4 +255,22 @@ footer p{margin:0 0 14px;line-height:1.5}
 /* Tre pulsanti nella barra fissa: su schermi stretti il testo deve starci. */
 @media(max-width:420px){
   .barra-mobile a{font-size:13px;padding:15px 2px;letter-spacing:-.2px}
+}
+
+/* Comparsa progressiva dei blocchi mentre si scorre: solo dove il browser la supporta,
+   altrove i blocchi sono semplicemente visibili */
+@supports (animation-timeline: view()){
+  main h2,.box,.avviso,.grazie,.foto-sede,.contatti-box,table{
+    animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+
+/* Animazioni */
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sfondo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fluttua{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,22px)}}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(192,38,45,.5)}100%{box-shadow:0 0 0 12px rgba(192,38,45,0)}}
+
+/* Chi ha chiesto meno movimento nelle impostazioni del telefono non vede animazioni */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
