@@ -351,3 +351,38 @@ main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top
 @media(max-width:700px){.hero{padding-bottom:72px}.hero::after{height:40px;background-size:800px 40px}
   .hero::before{height:50px;background-size:600px 50px}}
 @media print{.hero::before,.hero::after,.hero-deco{display:none}}
+
+/* ===== Schede dei servizi: animazioni extra ===== */
+.servizi{perspective:1200px}
+/* Le schede ondeggiano piano, ognuna con il suo ritmo: sembra un'onda che attraversa la griglia */
+.servizi a{animation:galleggia-card 5s ease-in-out infinite}
+.servizi li:nth-child(3n+2) a{animation-delay:-1.2s}
+.servizi li:nth-child(3n+3) a{animation-delay:-2.4s}
+.servizi li:nth-child(n+4) a{animation-duration:5.6s}
+/* Barra colorata in cima a ogni scheda che scorre sempre e si ingrossa al passaggio */
+.servizi a::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--verde),#2b9af0,var(--rosso),var(--verde));background-size:300% 100%;
+  animation:scorri 5s linear infinite;transition:height .3s}
+.servizi a:hover::before{height:7px}
+/* Icona: anello che pulsa intorno, al passaggio fa un giro completo e si ingrandisce */
+.servizi .ico{position:relative}
+.servizi .ico::after{content:"";position:absolute;inset:0;border-radius:12px;
+  animation:anello-ico 2.6s ease-out infinite}
+.servizi.blu .ico::after{animation-name:anello-ico-blu}
+.servizi li:nth-child(2n) .ico::after{animation-delay:-1.3s}
+.servizi a:hover .ico{animation:gira .7s cubic-bezier(.3,1.4,.5,1) both}
+/* Al passaggio: la scheda si inclina in 3D, si alza e si illumina */
+.servizi a:hover{transform:translateY(-8px) rotateX(6deg) scale(1.03);
+  box-shadow:0 22px 40px rgba(4,118,208,.22),0 0 0 2px rgba(4,118,208,.35)}
+.servizi a:hover strong{color:var(--verde)}
+/* La freccia "Scopri" si sposta avanti e indietro */
+.servizi .vai{display:inline-block;animation:freccia 1.6s ease-in-out infinite}
+/* Entrata piu' scenografica: la scheda si ribalta in avanti */
+@keyframes salta{from{opacity:0;transform:translateY(50px) rotateX(-35deg) scale(.85)}
+  60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes galleggia-card{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes anello-ico{0%{box-shadow:0 0 0 0 rgba(192,38,45,.35)}100%{box-shadow:0 0 0 14px rgba(192,38,45,0)}}
+@keyframes anello-ico-blu{0%{box-shadow:0 0 0 0 rgba(4,118,208,.35)}100%{box-shadow:0 0 0 14px rgba(4,118,208,0)}}
+@keyframes gira{from{transform:rotate(0) scale(1)}60%{transform:rotate(380deg) scale(1.25)}to{transform:rotate(360deg) scale(1.15)}}
+@keyframes freccia{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.servizi a,.servizi a::before,.servizi .ico::after,.servizi .vai{animation:none!important}}
