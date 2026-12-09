@@ -27,6 +27,7 @@
   <a href="tel:+393387074911" class="btn btn-pieno">&#9742; 338 707 4911</a>
   <a href="tel:+393898237590" class="btn btn-pieno">&#9742; 389 823 7590</a>
 
+  <a href="#prenota" class="btn btn-vuoto">&#128197; Prenota online</a>
   <a href="https://www.google.com/maps/search/?api=1&amp;query=CAF+Confeuro+Via+Nazario+Sauro+25+Orbassano" class="btn btn-vuoto" target="_blank" rel="noopener">&#128205; Come arrivare</a>
 </div>
 </div></div><main><div class="wrap">
@@ -56,6 +57,52 @@ documenti da portare</a> o chiamaci per fissare il giorno.</p>
 trimestre (ottobre-dicembre) si pagano <span class="data">entro l'11 gennaio</span> (il 10 cade
 di domenica). Ti prepariamo noi il conteggio e il bollettino.</p>
 </div>
+
+<section class="prenota" id="prenota" aria-labelledby="prenota-titolo">
+<span class="etichetta">Prenota online</span>
+<h2 id="prenota-titolo">Chiedi un appuntamento</h2>
+<p>Lasciaci nome, cognome, pratica e numero di telefono: ti richiamiamo noi negli orari di
+apertura per fissare giorno e ora e dirti quali documenti portare.</p>
+<form class="modulo" action="https://formsubmit.co/centro.multiservizi.26@gmail.com" method="POST" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="Nuova richiesta di appuntamento dal sito">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://cafpatronato-orbassano.it/grazie.html">
+  <input type="text" name="_honey" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="campi">
+    <label>Nome
+      <input type="text" name="Nome" required maxlength="40" autocomplete="given-name"></label>
+    <label>Cognome
+      <input type="text" name="Cognome" required maxlength="40" autocomplete="family-name"></label>
+    <label class="largo">Pratica
+      <select name="Pratica" required>
+      <option value="">Scegli la pratica</option>
+      <option>730 e dichiarazione dei redditi</option>
+      <option>ISEE</option>
+      <option>Pensioni ed estratto contributivo</option>
+      <option>NASpI e dimissioni</option>
+      <option>Invalidit&agrave; civile e Legge 104</option>
+      <option>Assegno unico, ADI e bonus</option>
+      <option>Successioni</option>
+      <option>IMU, affitti e contratti</option>
+      <option>Colf e badanti</option>
+      <option>Permesso di soggiorno</option>
+      <option>SEND, SPID e PEC</option>
+      <option>Servizi informatici</option>
+      <option>Luce, gas e bollette</option>
+      <option>Altro</option>
+      </select></label>
+    <label class="largo">Numero di telefono
+      <input type="tel" name="Telefono" required inputmode="tel" maxlength="16"
+             pattern="[+]?[0-9 ]{9,15}" autocomplete="tel" placeholder="es. 333 123 4567"
+             title="Scrivi il numero di telefono, solo cifre e spazi"></label>
+  </div>
+  <p class="nota-privacy">Non scrivere informazioni sulla tua salute: ci basta sapere il tipo di
+  pratica. Inviando la richiesta dichiari di aver letto l'<a href="privacy.html#modulo">informativa
+  privacy</a>.</p>
+  <button type="submit" class="btn btn-pieno">Invia la richiesta</button>
+</form>
+</section>
 
 <span class="etichetta">Cosa possiamo fare per te</span>
 <h2>I nostri servizi</h2>
