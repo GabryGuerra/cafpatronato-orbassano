@@ -386,3 +386,17 @@ main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top
 @keyframes gira{from{transform:rotate(0) scale(1)}60%{transform:rotate(380deg) scale(1.25)}to{transform:rotate(360deg) scale(1.15)}}
 @keyframes freccia{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @media (prefers-reduced-motion: reduce){.servizi a,.servizi a::before,.servizi .ico::after,.servizi .vai{animation:none!important}}
+
+/* Modulo "Chiedi un appuntamento" */
+.prenota{background:var(--sabbia);border:1px solid var(--bordo);border-radius:16px;padding:26px 24px;margin:34px 0;scroll-margin-top:16px}
+.prenota h2{margin-top:4px}
+.modulo .campi{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0 12px}
+.modulo label{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:700;color:var(--testo)}
+.modulo .largo{grid-column:1/-1}
+.modulo input,.modulo select{width:100%;font:inherit;font-size:17px;font-weight:400;color:var(--testo);background:var(--bianco);
+  padding:12px 14px;border:1px solid var(--bordo);border-radius:10px;min-height:50px}
+.modulo input:focus,.modulo select:focus{outline:3px solid rgba(4,118,208,.25);border-color:var(--verde)}
+.modulo .nascosto{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.modulo button{font-family:inherit;cursor:pointer}
+.nota-privacy{font-size:15px;line-height:1.5;color:var(--grigio);margin:0 0 16px}
+@media (max-width:640px){.modulo .campi{grid-template-columns:1fr}.prenota{padding:20px 16px}.modulo button{width:100%}}
