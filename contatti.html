@@ -105,17 +105,15 @@ scrivi il nostro, <strong>centro.multiservizi.26@gmail.com</strong>.</p>
   });
 })();
 </script>
-<div class="avvocato" id="avvocato">
+<div class="avvocato sportello" id="avvocato" data-tipo="avvocato">
 <h3>&#9878;&#65039; Avvocato in sede &ndash; gioved&igrave; mattina</h3>
-<p>Ogni gioved&igrave; dalle 10 alle 12 riceve in sede l'avvocato, su appuntamento di un'ora.
-Scegli tu giorno e ora tra quelli ancora liberi: bastano nome, cognome, di cosa si tratta e
-numero di telefono, senza email.</p>
-<p><button type="button" class="btn btn-vuoto" id="avv-apri">&#128197; Vedi i gioved&igrave; liberi</button></p>
-<form class="modulo" id="avv-form" hidden>
+<p>Ogni gioved&igrave; dalle 10 alle 12 riceve in sede l'avvocato, su appuntamento di un'ora. Scegli tu giorno e ora tra quelli ancora liberi: bastano nome, cognome, di cosa si tratta e numero di telefono, senza email.</p>
+<p><button type="button" class="btn btn-vuoto sp-apri">&#128197; Vedi gli orari liberi</button></p>
+<form class="modulo" hidden>
   <input type="text" name="sito_hp" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="campi">
     <label class="largo">Giorno e ora
-      <select name="slot" required id="avv-slot"><option value="">Caricamento...</option></select></label>
+      <select name="slot" required><option value="">Caricamento...</option></select></label>
     <label>Nome
       <input type="text" name="nome" required maxlength="40" autocomplete="given-name"></label>
     <label>Cognome
@@ -133,54 +131,80 @@ numero di telefono, senza email.</p>
   <p class="avv-esito" role="status"></p>
 </form>
 </div>
+<div class="avvocato sportello" id="santino" data-tipo="santino">
+<h3>&#128197; Sabato mattina con Santino</h3>
+<p>Il sabato mattina riceve solo Santino, su appuntamento di mezz'ora dalle 8:30 alle 12. Scegli tu giorno e ora tra quelli ancora liberi: bastano nome, cognome, pratica e numero di telefono, senza email.</p>
+<p><button type="button" class="btn btn-vuoto sp-apri">&#128197; Vedi gli orari liberi</button></p>
+<form class="modulo" hidden>
+  <input type="text" name="sito_hp" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="campi">
+    <label class="largo">Giorno e ora
+      <select name="slot" required><option value="">Caricamento...</option></select></label>
+    <label>Nome
+      <input type="text" name="nome" required maxlength="40" autocomplete="given-name"></label>
+    <label>Cognome
+      <input type="text" name="cognome" required maxlength="40" autocomplete="family-name"></label>
+    <label class="largo">Pratica
+      <input type="text" name="questione" required maxlength="80" placeholder="es. ISEE, 730, successione, contratto"></label>
+    <label class="largo">Numero di telefono
+      <input type="tel" name="telefono" required inputmode="tel" maxlength="16"
+             pattern="[+]?[0-9 ]{9,15}" autocomplete="tel" placeholder="es. 333 123 4567"
+             title="Scrivi il numero di telefono, solo cifre e spazi"></label>
+  </div>
+  <p class="nota-privacy">Scrivi solo l'argomento in poche parole, senza informazioni sulla salute.
+  Prenotando dichiari di aver letto l'<a href="privacy.html#avvocato">informativa privacy</a>.</p>
+  <button type="submit" class="btn btn-pieno">Prenota il sabato</button>
+  <p class="avv-esito" role="status"></p>
+</form>
+</div>
 <script>
-/* prenotazione avvocato: gli orari liberi si caricano solo quando il visitatore li chiede */
+/* prenotazione avvocato e sabato: gli orari liberi si caricano solo quando il visitatore li chiede */
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbz6XHzwwnnEFwOjrHFS5gZnFDb9z4-jk9fbNFKc5dzZy9KRm7zroOo6rI0h55DeXGCA/exec';
-  var box = document.getElementById('avvocato');
-  if (!box) return;
-  var f = box.querySelector('form'), sel = box.querySelector('select'),
-      esito = box.querySelector('.avv-esito'), apri = document.getElementById('avv-apri'),
-      btn = f.querySelector('button[type=submit]');
   function etichetta(iso) {
     var s = new Date(iso).toLocaleString('it-IT', { timeZone: 'Europe/Rome', weekday: 'long',
       day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
-  function messaggio(testo) { sel.innerHTML = ''; sel.add(new Option(testo, '')); }
-  function carica() {
-    messaggio('Caricamento...');
-    fetch(URL + '?azione=slot', { credentials: 'omit' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d.slot || !d.slot.length) { messaggio('Nessun giovedì libero: chiamaci'); return; }
-        messaggio('Scegli giorno e ora');
-        d.slot.forEach(function (s) { sel.add(new Option(etichetta(s.id), s.id)); });
-      })
-      .catch(function () { messaggio('Orari non disponibili: chiamaci al 338 707 4911'); });
-  }
-  function riattiva() { btn.disabled = false; btn.textContent = "Prenota l'avvocato"; }
-  apri.addEventListener('click', function () { f.hidden = false; apri.parentNode.style.display = 'none'; carica(); });
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    btn.disabled = true; btn.textContent = 'Invio in corso...'; esito.textContent = '';
-    var quando = sel.options[sel.selectedIndex].text;
-    fetch(URL, { method: 'POST', body: new URLSearchParams(new FormData(f)), credentials: 'omit' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d.ok) {
-          f.hidden = true;
-          var ok = document.createElement('p');
-          ok.className = 'avv-ok';
-          ok.textContent = 'Appuntamento fissato: ' + quando + ', in Via Nazario Sauro 25. ' +
-            'Per spostarlo o annullarlo chiama il 338 707 4911.';
-          box.appendChild(ok);
-        } else {
-          esito.textContent = d.errore || 'Qualcosa non ha funzionato: riprova.';
-          riattiva(); carica();
-        }
-      })
-      .catch(function () { esito.textContent = 'Invio non riuscito: riprova o chiamaci al 338 707 4911.'; riattiva(); });
+  document.querySelectorAll('.sportello').forEach(function (box) {
+    var tipo = box.getAttribute('data-tipo'), f = box.querySelector('form'), sel = box.querySelector('select'),
+        esito = box.querySelector('.avv-esito'), apri = box.querySelector('.sp-apri'),
+        btn = f.querySelector('button[type=submit]'), testoBtn = btn.textContent;
+    function messaggio(t) { sel.innerHTML = ''; sel.add(new Option(t, '')); }
+    function carica() {
+      messaggio('Caricamento...');
+      fetch(URL + '?tipo=' + tipo, { credentials: 'omit' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.slot || !d.slot.length) { messaggio('Nessun orario libero: chiamaci'); return; }
+          messaggio('Scegli giorno e ora');
+          d.slot.forEach(function (s) { sel.add(new Option(etichetta(s.id), s.id)); });
+        })
+        .catch(function () { messaggio('Orari non disponibili: chiamaci al 338 707 4911'); });
+    }
+    function riattiva() { btn.disabled = false; btn.textContent = testoBtn; }
+    apri.addEventListener('click', function () { f.hidden = false; apri.parentNode.style.display = 'none'; carica(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = 'Invio in corso...'; esito.textContent = '';
+      var quando = sel.options[sel.selectedIndex].text;
+      fetch(URL + '?tipo=' + tipo, { method: 'POST', body: new URLSearchParams(new FormData(f)), credentials: 'omit' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.ok) {
+            f.hidden = true;
+            var ok = document.createElement('p');
+            ok.className = 'avv-ok';
+            ok.textContent = 'Appuntamento fissato: ' + quando + ', in Via Nazario Sauro 25. ' +
+              'Per spostarlo o annullarlo chiama il 338 707 4911.';
+            box.appendChild(ok);
+          } else {
+            esito.textContent = d.errore || 'Qualcosa non ha funzionato: riprova.';
+            riattiva(); carica();
+          }
+        })
+        .catch(function () { esito.textContent = 'Invio non riuscito: riprova o chiamaci al 338 707 4911.'; riattiva(); });
+    });
   });
 })();
 </script>
