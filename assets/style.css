@@ -404,3 +404,11 @@ main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top
 .scegli-ora p{margin:0 0 10px}
 .scegli-ora .oppure{margin:4px 0 0;font-weight:700;color:var(--grigio)}
 @media (max-width:640px){.scegli-ora .btn{width:100%}}
+
+/* Prenotazione avvocato */
+.avvocato{background:var(--bianco);border:1px solid var(--bordo);border-left:4px solid var(--verde);border-radius:0 12px 12px 0;padding:16px 18px;margin:22px 0 4px}
+.avvocato h3{margin:0 0 8px}
+.avvocato p{margin:0 0 10px}
+.avv-esito{color:var(--rosso);font-weight:700;margin-top:10px}
+.avv-ok{background:#e9f7ee;border:1px solid #9fd8b3;border-radius:10px;padding:12px 14px;font-weight:700}
+@media (max-width:640px){.avvocato .btn{width:100%}}
