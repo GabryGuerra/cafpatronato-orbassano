@@ -400,3 +400,7 @@ main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top
 .modulo button{font-family:inherit;cursor:pointer}
 .nota-privacy{font-size:15px;line-height:1.5;color:var(--grigio);margin:0 0 16px}
 @media (max-width:640px){.modulo .campi{grid-template-columns:1fr}.prenota{padding:20px 16px}.modulo button{width:100%}}
+.scegli-ora{background:var(--bianco);border:1px solid var(--bordo);border-radius:12px;padding:16px 18px;margin:16px 0 4px}
+.scegli-ora p{margin:0 0 10px}
+.scegli-ora .oppure{margin:4px 0 0;font-weight:700;color:var(--grigio)}
+@media (max-width:640px){.scegli-ora .btn{width:100%}}
