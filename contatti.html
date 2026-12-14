@@ -53,7 +53,7 @@ scrivi il nostro, <strong>centro.multiservizi.26@gmail.com</strong>.</p>
 <p><a class="btn btn-pieno" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iJ3ZrtNCQcFfKMi_p2ok9EN1hq0pckrUOmpQUblpWj6SrNYudDQy6AcMD2sfP032VnY1IvORL" target="_blank" rel="noopener">&#128197; Scegli giorno e ora</a></p>
 <p class="oppure">Oppure lasciaci i tuoi dati qui sotto e ti richiamiamo noi.</p>
 </div>
-<form class="modulo" action="https://docs.google.com/forms/d/e/1FAIpQLScMIaxL9i8Jtriu9XHCmp9ww149N6OQy0PmWnUcKTyh46JjLw/formResponse" method="POST" target="invio-modulo" accept-charset="UTF-8">
+<form class="modulo" action="https://docs.google.com/forms/d/e/1FAIpQLScMIaxL9i8Jtriu9XHCmp9ww149N6OQy0PmWnUcKTyh46JjLw/formResponse" method="POST" accept-charset="UTF-8">
   <input type="text" name="sito_hp" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="campi">
     <label>Nome
@@ -88,20 +88,26 @@ scrivi il nostro, <strong>centro.multiservizi.26@gmail.com</strong>.</p>
   privacy</a>.</p>
   <button type="submit" class="btn btn-pieno">Invia la richiesta</button>
 </form>
-<iframe name="invio-modulo" id="invio-modulo" title="Invio richiesta" hidden></iframe>
 <script>
-/* invia a Google Moduli in un iframe nascosto, poi porta alla pagina di conferma */
+/* invia a Google Moduli senza cookie (credentials: 'omit'), poi porta alla pagina di conferma */
 (function () {
-  var f = document.querySelector('.modulo'), inviato = false;
+  var f = document.querySelector('form.modulo[action*="docs.google.com"]');
   if (!f) return;
+  var btn = f.querySelector('button[type="submit"]');
   f.addEventListener('submit', function (e) {
-    if (f.querySelector('.nascosto').value) { e.preventDefault(); return; } // antispam
-    inviato = true;
-    f.querySelector('button').disabled = true;
-    f.querySelector('button').textContent = 'Invio in corso...';
-  });
-  document.getElementById('invio-modulo').addEventListener('load', function () {
-    if (inviato) window.location.href = 'grazie.html';
+    e.preventDefault();
+    if (f.querySelector('.nascosto').value) return; // antispam
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso...';
+    var dati = new URLSearchParams(new FormData(f));
+    dati.delete('sito_hp');
+    fetch(f.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: dati })
+      .then(function () { window.location.href = 'grazie.html'; })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Invia la richiesta';
+        alert('Invio non riuscito. Riprova oppure chiamaci al 338 707 4911.');
+      });
   });
 })();
 </script>
@@ -284,7 +290,7 @@ comodo che telefonare.</p>
       </div>
     </div>
     <div class="foot-basso">
-      CAF Confeuro - Patronato Labor &middot; C.F. 95654040013 &middot; Via Nazario Sauro 25, 10043 Orbassano (TO)<br>Questo sito non utilizza cookie, non raccoglie dati personali e non ha moduli da compilare &middot; <a href="privacy.html">Informativa privacy e cookie</a>
+      CAF Confeuro - Patronato Labor &middot; C.F. 95654040013 &middot; Via Nazario Sauro 25, 10043 Orbassano (TO)<br>Questo sito non usa cookie n&eacute; strumenti di tracciamento. I dati dei moduli di prenotazione servono solo a fissare l'appuntamento &middot; <a href="privacy.html">Informativa privacy e cookie</a>
     </div>
   </div>
 </footer>
