@@ -412,3 +412,21 @@ main .wrap > h2::after{content:"";display:block;width:64px;height:4px;margin-top
 .avv-esito{color:var(--rosso);font-weight:700;margin-top:10px}
 .avv-ok{background:#e9f7ee;border:1px solid #9fd8b3;border-radius:10px;padding:12px 14px;font-weight:700}
 @media (max-width:640px){.avvocato .btn{width:100%}}
+
+/* Mappa a richiesta, recensioni e domande frequenti */
+.mappa{margin:22px 0 30px}
+.mappa [hidden]{display:none}
+.mappa-avviso{background:var(--sabbia);border:1px solid var(--bordo);border-radius:14px;padding:26px 24px;text-align:center}
+.mappa-avviso p{max-width:620px;margin:0 auto 14px}
+.mappa-azioni{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.mappa-avviso p.mappa-azioni{margin-bottom:0}
+.mappa button{font-family:inherit;cursor:pointer}
+.mappa iframe{display:block;width:100%;height:400px;border:1px solid var(--bordo);border-radius:14px}
+.mappa-chiudi{margin-top:12px}
+.recensioni .azioni{margin:18px 0}
+.faq details{border:1px solid var(--bordo);border-radius:12px;margin-bottom:10px;background:var(--bianco)}
+.faq summary{cursor:pointer;padding:15px 18px;font-weight:700}
+.faq summary:hover{color:var(--verde)}
+.faq details p{padding:0 18px 16px;margin:0}
+@media(max-width:700px){.mappa iframe{height:320px}.mappa-azioni .btn{flex:1 1 100%}}
+.recensioni,.faq{margin-top:44px}
